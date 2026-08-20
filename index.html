@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digital Resource Intelligence helps education teams inventory and triage external course resources for accessibility, privacy, district access, and instructional risk.">
+  <title>Digital Resource Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">DRI</div>
+      <div>
+        <p class="eyebrow">ITSBAD Labs</p>
+        <h1>Digital Resource Intelligence</h1>
+      </div>
+    </div>
+    <span class="status-pill">Foundation MVP</span>
+  </header>
+
+  <main id="main">
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">External resource compliance readiness</p>
+        <h2>Know where your course sends students.</h2>
+        <p class="lede">Inventory external digital resources and identify accessibility, privacy, account, AI, and district-readiness risks before students encounter them.</p>
+        <div class="hero-actions">
+          <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load sample audit</button>
+          <a class="text-link" href="#methodology">How risk scoring works</a>
+        </div>
+      </div>
+      <div class="hero-proof" aria-label="What this audit covers">
+        <div><strong>5</strong><span>risk dimensions</span></div>
+        <div><strong>4</strong><span>triage levels</span></div>
+        <div><strong>1</strong><span>exportable registry</span></div>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <section class="panel input-panel" aria-labelledby="input-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 1</p>
+            <h2 id="input-title">Add course resources</h2>
+          </div>
+          <span class="section-note">No data leaves this browser</span>
+        </div>
+
+        <label for="courseName">Course or program name</label>
+        <input id="courseName" type="text" placeholder="e.g., AI Literacy — INF 125" autocomplete="off">
+
+        <label for="resourceInput">Paste URLs or resource rows</label>
+        <textarea id="resourceInput" rows="11" placeholder="Paste one URL per line, or use: Resource Name | URL | Notes&#10;&#10;Example:&#10;OpenAI ChatGPT | https://chatgpt.com | Students may create accounts"></textarea>
+        <p class="field-help">Accepted formats: one URL per line or <code>Name | URL | Notes</code>.</p>
+
+        <div class="upload-row">
+          <label class="file-button" for="csvUpload">Upload CSV</label>
+          <input id="csvUpload" type="file" accept=".csv,text/csv" hidden>
+          <span id="fileName" class="file-name">No file selected</span>
+        </div>
+
+        <div class="button-row">
+          <button id="analyzeBtn" class="btn btn-primary" type="button">Analyze resources</button>
+          <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+        <div id="inputMessage" class="message" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="panel summary-panel" aria-labelledby="summary-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Step 2</p>
+            <h2 id="summary-title">Audit snapshot</h2>
+          </div>
+        </div>
+        <div class="score-card">
+          <span class="score-label">Readiness score</span>
+          <strong id="readinessScore">—</strong>
+          <span id="readinessLabel">Analyze resources to begin</span>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><strong id="totalCount">0</strong><span>Total</span></div>
+          <div class="metric"><strong id="redCount">0</strong><span>Red</span></div>
+          <div class="metric"><strong id="orangeCount">0</strong><span>Orange</span></div>
+          <div class="metric"><strong id="reviewCount">0</strong><span>Needs review</span></div>
+        </div>
+        <div class="priority-box">
+          <h3>Priority action</h3>
+          <p id="priorityAction">Add resources to generate a prioritized compliance-readiness action.</p>
+        </div>
+        <button id="exportBtn" class="btn btn-secondary full-width" type="button" disabled>Export audit CSV</button>
+      </aside>
+    </section>
+
+    <section class="panel results-panel" aria-labelledby="results-title">
+      <div class="section-heading results-heading">
+        <div>
+          <p class="eyebrow">Step 3</p>
+          <h2 id="results-title">Digital Resource Registry</h2>
+        </div>
+        <div class="filter-group" aria-label="Filter resources by risk">
+          <button class="filter-chip active" data-filter="all" type="button">All</button>
+          <button class="filter-chip" data-filter="red" type="button">Red</button>
+          <button class="filter-chip" data-filter="orange" type="button">Orange</button>
+          <button class="filter-chip" data-filter="yellow" type="button">Yellow</button>
+          <button class="filter-chip" data-filter="green" type="button">Green</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Risk</th>
+              <th scope="col">Resource</th>
+              <th scope="col">Domain</th>
+              <th scope="col">Signals</th>
+              <th scope="col">Recommended action</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody">
+            <tr class="empty-row"><td colspan="5">No audit results yet. Add course resources above to begin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="methodology" class="panel methodology-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Methodology</p>
+          <h2>Risk means “review priority,” not legal judgment.</h2>
+        </div>
+      </div>
+      <div class="method-grid">
+        <article><span class="risk-dot green"></span><h3>Green</h3><p>Primarily informational resources with few obvious interaction or data signals.</p></article>
+        <article><span class="risk-dot yellow"></span><h3>Yellow</h3><p>Interactive or embedded resources that merit routine accessibility and district-access review.</p></article>
+        <article><span class="risk-dot orange"></span><h3>Orange</h3><p>Accounts, student submissions, AI interaction, or other meaningful data-processing signals.</p></article>
+        <article><span class="risk-dot red"></span><h3>Red</h3><p>Multiple higher-risk signals requiring institutional review before required student use.</p></article>
+      </div>
+      <div class="disclaimer">
+        <strong>Important:</strong> Digital Resource Intelligence supports inventory, triage, and compliance readiness. It does not provide legal advice, independently verify vendor compliance, or certify ADA, FERPA, COPPA, WCAG, or district-policy compliance.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Digital Resource Intelligence · ITSBAD Labs</span>
+    <span>Built for education teams managing external digital dependencies.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
